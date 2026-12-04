@@ -3,71 +3,75 @@
 import Image from "next/image";
 import { ScrollReveal } from "@/src/components/ui/ScrollReveal";
 
+const facts = [
+  { value: "Surrey, BC", label: "Headquarters" },
+  { value: "Canada + USA", label: "Supplier network" },
+  { value: "Worldwide", label: "Delivery" },
+];
+
 export default function About() {
   return (
-    <section id="about" className="py-12 lg:py-20 bg-slate-50">
+    <section id="about" className="bg-dock py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <ScrollReveal animation="fade-left">
-            <div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-                About Magnum Global
-              </h2>
-              <div className="mt-6 space-y-4 text-slate-600 leading-relaxed">
-                <p>
-                  Magnum Global Inc. is a Canadian-based brokerage specializing in
-                  the international trade of bulk recycled textiles. We connect
-                  global buyers with quality-graded clothing, shoes, and
-                  accessories sourced through established North American supply
-                  chains.
-                </p>
-                <p>
-                  Our operations are built on transparency, consistency, and
-                  regulatory compliance. We understand that international buyers
-                  require reliable partners who can deliver on specifications,
-                  maintain quality standards, and handle export logistics
-                  professionally.
-                </p>
-                <p>
-                  With over 25 years of experience in the textile recycling
-                  industry, we have developed strong relationships with suppliers,
-                  sorting facilities, and logistics providers. This network allows
-                  us to offer competitive pricing and flexible volume arrangements
-                  to meet diverse market needs.
-                </p>
-              </div>
-
-              <div className="mt-8 grid grid-cols-2 gap-8">
-                <div>
-                  <p className="text-3xl font-bold text-transparent bg-clip-text bg-linear-to-r from-sky-600 to-emerald-500">
-                    Canada
-                  </p>
-                  <p className="mt-1 text-sm text-slate-600">Headquarters</p>
-                </div>
-                <div>
-                </div>
-              </div>
+            <h2 className="font-display text-4xl font-extrabold leading-[1.05] text-harbour sm:text-5xl">
+              About Magnum Global Trading
+            </h2>
+            <div className="mt-7 space-y-4 text-lg leading-relaxed text-ink">
+              <p>
+                Magnum Global is a Canadian used clothing company. We work with
+                the top suppliers in Canada and the USA and supply graded
+                clothing, shoes, linens and household goods to wholesale buyers
+                worldwide.
+              </p>
+              <p>
+                Our operations are built on transparency, consistency, and
+                regulatory compliance. International buyers need a partner who
+                delivers on specification, holds quality standards, and handles
+                export logistics professionally.
+              </p>
+              <p>
+                With over 25 years of experience in the industry, we have built
+                strong relationships with suppliers, sorting facilities, and
+                logistics providers, which means competitive pricing and
+                flexible volumes for every market we serve. Asia is one of our
+                largest markets: we ship to South Asia, Malaysia, Vietnam and
+                Thailand from both North America and Europe.
+              </p>
             </div>
+
+            <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-harbour/15 pt-8">
+              {facts.map((f) => (
+                <div key={f.label}>
+                  <dd className="font-display text-base font-extrabold text-harbour sm:text-lg">
+                    {f.value}
+                  </dd>
+                  <dt className="mt-1 text-sm text-ink">{f.label}</dt>
+                </div>
+              ))}
+            </dl>
           </ScrollReveal>
 
           <ScrollReveal animation="fade-right" delay={2}>
-            <div className="relative">
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg shadow-slate-200/60">
+            <div className="relative pb-16 pr-8 sm:pr-16">
+              <div className="group relative aspect-[4/3] overflow-hidden rounded-xl">
                 <Image
                   src="/images/about.png"
-                  alt="Magnum Global operations"
+                  alt="Baled clothing on pallets in the Magnum Global warehouse"
                   fill
-                  className="object-cover"
-                  sizes="(min-width: 1024px) 520px, 100vw"
-                  priority
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  sizes="(min-width: 1024px) 560px, 100vw"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-slate-900/35 via-transparent to-transparent" />
               </div>
-              <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-lg border border-slate-200 max-w-xs hidden lg:block">
-                <p className="text-sm text-slate-600 italic">
-                  &quot;Committed to sustainable textile trade and building lasting
-                  partnerships with buyers worldwide.&quot;
-                </p>
+              <div className="group absolute bottom-0 right-0 aspect-square w-[46%] overflow-hidden rounded-xl border-8 border-dock">
+                <Image
+                  src="/images/hero/warehouse-ready.jpg"
+                  alt="Wrapped bales staged for loading"
+                  fill
+                  className="origin-top-left scale-[1.35] object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.42]"
+                  sizes="(min-width: 1024px) 360px, 62vw"
+                />
               </div>
             </div>
           </ScrollReveal>

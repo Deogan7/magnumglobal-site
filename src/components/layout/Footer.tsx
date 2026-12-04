@@ -1,118 +1,80 @@
 import Link from "next/link";
-import Image from "next/image";
+import { LogoLockup } from "@/src/components/ui/Logo";
+
+const links = [
+  { href: "#supply", label: "What we supply" },
+  { href: "#why", label: "Why Magnum" },
+  { href: "#process", label: "How it works" },
+  { href: "#about", label: "About us" },
+  { href: "#contact", label: "Contact" },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="bg-harbour text-white">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-8 border-b border-white/10 py-16 lg:flex-row lg:items-center lg:justify-between lg:py-20">
+          <h2 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.05] sm:text-5xl">
+            Ready to load your next <span className="text-signal">container?</span>
+          </h2>
+          <Link
+            href="#contact"
+            className="inline-flex shrink-0 items-center justify-center self-start rounded-lg bg-signal px-8 py-4 text-base font-semibold text-harbour transition-colors hover:bg-white lg:self-auto"
+          >
+            Request a quote
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-10 py-14 md:grid-cols-4">
           <div className="md:col-span-2">
-            <Link href="/" className="inline-flex items-center">
-              <Image
-                src="/MagnumLogo.svg"
-                alt="Magnum Global"
-                width={220}
-                height={70}
-                className="h-12 w-auto"
-              />
+            <Link href="#top" aria-label="Magnum Global Trading, back to top">
+              <LogoLockup tone="dark" size="lg" />
             </Link>
-            <p className="mt-4 text-sm leading-relaxed max-w-md">
-              Canadian brokerage specializing in bulk recycled clothing, shoes,
-              and vintage goods for international wholesale buyers and
-              suppliers.
+            <p className="mt-7 font-display text-xl font-extrabold text-white">
+              Moving the World&rsquo;s Wardrobe.
             </p>
-            <p className="mt-4 text-sm">
-              Based in Canada. Shipping worldwide.
+            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-white/75">
+              Used clothing, shoes, linens and household goods from the top
+              suppliers in Canada and the USA, supplied to wholesale buyers
+              worldwide.
             </p>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider">
-              Quick Links
-            </h3>
-            <ul className="mt-4 space-y-3">
-              <li>
-                <Link
-                  href="#supply"
-                  className="text-sm hover:text-sky-300 transition-colors"
-                >
-                  What We Supply
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#why"
-                  className="text-sm hover:text-sky-300 transition-colors"
-                >
-                  Why Magnum
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#process"
-                  className="text-sm hover:text-sky-300 transition-colors"
-                >
-                  How It Works
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#about"
-                  className="text-sm hover:text-sky-300 transition-colors"
-                >
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#contact"
-                  className="text-sm hover:text-sky-300 transition-colors"
-                >
-                  Contact
-                </Link>
-              </li>
+            <h3 className="text-sm font-semibold text-white">Explore</h3>
+            <ul className="mt-5 space-y-3">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-[15px] text-white/85 transition-colors hover:text-signal">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider">
-              Contact
-            </h3>
-            <ul className="mt-4 space-y-3">
-              <li className="text-sm">
-                <a
-                  href="mailto:info@magnumglobal.ca"
-                  className="hover:text-sky-300 transition-colors"
-                >
-                  info@magnumglobal.ca
+            <h3 className="text-sm font-semibold text-white">Contact</h3>
+            <ul className="mt-5 space-y-3 text-[15px] text-white/85">
+              <li>
+                <a href="mailto:sales@magnumglobal.ca" className="transition-colors hover:text-signal">
+                  sales@magnumglobal.ca
                 </a>
               </li>
-              <li className="text-sm">Canada</li>
+              <li>
+                <address className="not-italic leading-relaxed">
+                  15355 24 Avenue
+                  <br />
+                  Surrey, BC, Canada
+                </address>
+              </li>
+              <li>Shipping worldwide</li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-slate-800">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm">
-              &copy; {new Date().getFullYear()} Magnum Global Inc. All rights
-              reserved.
-            </p>
-            <div className="flex gap-6">
-              <Link
-                href="/privacy"
-                className="text-sm hover:text-sky-300 transition-colors"
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                href="/terms"
-                className="text-sm hover:text-sky-300 transition-colors"
-              >
-                Terms of Service
-              </Link>
-            </div>
-          </div>
+        <div className="border-t border-white/10 py-7 text-sm text-mist">
+          &copy; {new Date().getFullYear()} Magnum Global Inc. All rights reserved.
         </div>
       </div>
     </footer>
