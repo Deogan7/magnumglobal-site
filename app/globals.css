@@ -1,151 +1,152 @@
 @import "tailwindcss";
 
+/* Brand tokens — from the Magnum Global logo sheet.
+   Change these four colours to re-theme the whole site. */
+@theme {
+  --color-harbour: #0b1f3a; /* Deep Harbour */
+  --color-water: #123a63; /* Open Water */
+  --color-signal: #f26b1d; /* Signal Orange */
+  --color-signal-ink: #b94a10; /* Orange for text on light backgrounds */
+  --color-dock: #f4f1ea; /* Dockside */
+  --color-dock-deep: #e4ded0;
+  --color-ink: #3d4756;
+  --color-mist: #9fb0c6;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background-color: var(--color-white);
-  color: var(--color-slate-900);
+  background-color: var(--color-dock);
+  color: var(--color-harbour);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  position: relative;
-  min-height: 100%;
-  isolation: isolate;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.18;
-  background-image: linear-gradient(120deg, #e0f2fe, #f0fdf4, #fef3c7, #e0f2fe);
-  background-size: 240% 240%;
-  animation: ambient-shift 22s ease-in-out infinite;
+::selection {
+  background: var(--color-signal);
+  color: var(--color-harbour);
 }
 
-body > * {
-  position: relative;
-  z-index: 1;
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
 }
 
-@keyframes hero-pan {
-  0% {
-    transform: scale(1) translateY(0);
+/* Archivo Expanded — the wordmark face */
+.font-display {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+}
+
+/* Hero globe */
+.globe-atmosphere {
+  box-shadow: 0 0 110px 14px rgba(70, 140, 255, 0.3);
+}
+
+@keyframes globe-pulse {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.9;
   }
-  50% {
-    transform: scale(1.06) translateY(-2%);
-  }
-  100% {
-    transform: scale(1) translateY(0);
+  to {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
   }
 }
 
-.animate-hero-pan {
-  animation: hero-pan 18s ease-in-out infinite;
+.globe-pulse {
+  animation: globe-pulse 1.7s ease-out infinite;
 }
 
-@keyframes step-trail {
-  0% {
-    opacity: 0.2;
-    transform: translateY(-6px);
+/* Hero headline: lines rise in on load */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
   }
-  50% {
+  to {
     opacity: 1;
     transform: translateY(0);
   }
-  100% {
-    opacity: 0.2;
-    transform: translateY(6px);
-  }
 }
 
-.animate-step-trail {
-  animation: step-trail 2.6s ease-in-out infinite;
-}
-
-@keyframes hero-glow {
-  0% {
-    opacity: 0.35;
-    transform: translateY(-2%) scale(1);
-  }
-  50% {
-    opacity: 0.65;
-    transform: translateY(2%) scale(1.03);
-  }
-  100% {
-    opacity: 0.35;
-    transform: translateY(-2%) scale(1);
-  }
-}
-
-.animate-hero-glow {
-  animation: hero-glow 14s ease-in-out infinite;
-}
-
-@keyframes ambient-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-/* Scroll Animation Classes */
-.scroll-fade-up {
+.rise {
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
 
-.scroll-fade-up.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.scroll-fade-left {
-  opacity: 0;
-  transform: translateX(-40px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.scroll-fade-left.visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.scroll-fade-right {
-  opacity: 0;
-  transform: translateX(40px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.scroll-fade-right.visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-
+/* Scroll reveal */
+.scroll-fade-up,
+.scroll-fade-left,
+.scroll-fade-right,
 .scroll-scale {
   opacity: 0;
-  transform: scale(0.9);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+.scroll-fade-up {
+  transform: translateY(32px);
+}
+.scroll-fade-left {
+  transform: translateX(-32px);
+}
+.scroll-fade-right {
+  transform: translateX(32px);
+}
+.scroll-scale {
+  transform: scale(0.96);
+}
+
+.scroll-fade-up.visible,
+.scroll-fade-left.visible,
+.scroll-fade-right.visible,
 .scroll-scale.visible {
   opacity: 1;
-  transform: scale(1);
+  transform: none;
 }
 
-/* Stagger delays for children */
-.stagger-1 { transition-delay: 0.1s; }
-.stagger-2 { transition-delay: 0.2s; }
-.stagger-3 { transition-delay: 0.3s; }
-.stagger-4 { transition-delay: 0.4s; }
-.stagger-5 { transition-delay: 0.5s; }
-.stagger-6 { transition-delay: 0.6s; }
+.stagger-1 { transition-delay: 0.08s; }
+.stagger-2 { transition-delay: 0.16s; }
+.stagger-3 { transition-delay: 0.24s; }
+.stagger-4 { transition-delay: 0.32s; }
+.stagger-5 { transition-delay: 0.4s; }
+.stagger-6 { transition-delay: 0.48s; }
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .globe-pulse,
+  .globe-cargo {
+    display: none;
+  }
+  .rise {
+    animation: none;
+    opacity: 1;
+  }
+  .scroll-fade-up,
+  .scroll-fade-left,
+  .scroll-fade-right,
+  .scroll-scale {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
